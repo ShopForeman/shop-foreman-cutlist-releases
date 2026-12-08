@@ -1,0 +1,7 @@
+{
+ "version": "0.1.4",
+ "versionCode": 104,
+ "apkUrl": "https://github.com/shopforeman/shop-foreman-cutlist-releases/releases/download/v0.1.4/shop-foreman-cutlist-0.1.4.apk",
+ "notes": "Material is now a drop-down of standard shop materials (plywood, MDF, hardboard, OSB, foam, lumber, steel and pipe). Picking one on Sheets or Boards fills in its usual size; picking one for a part adds that sheet if you don't have it. Choose Other to type your own.",
+ "date": "2026-12-08"
+}

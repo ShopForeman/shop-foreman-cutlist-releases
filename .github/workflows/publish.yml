@@ -1,0 +1,37 @@
+# Runs in the public releases repo whenever the private repo's Release workflow pushes the
+# "staging" branch. It needs no secrets: GitHub's own token creates the Release and deploys Pages.
+name: Publish
+on:
+  push:
+    branches: [staging]
+concurrency: { group: publish, cancel-in-progress: false }
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Attach the APK to a GitHub Release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./release.json').version")
+          node -p "require('./release.json').notes" > "$RUNNER_TEMP/notes.txt"
+          gh release create "v$V" "shop-foreman-cutlist-$V.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Shop Foreman Cut List $V" --notes-file "$RUNNER_TEMP/notes.txt" --latest
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+
+  # The site goes last: installed apps only see the new version once the APK can be downloaded.
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
