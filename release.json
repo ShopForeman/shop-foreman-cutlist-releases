@@ -1,0 +1,7 @@
+{
+ "version": "0.1.5",
+ "versionCode": 105,
+ "apkUrl": "https://github.com/shopforeman/shop-foreman-cutlist-releases/releases/download/v0.1.5/shop-foreman-cutlist-0.1.5.apk",
+ "notes": "Easier to tap and read, with a clearer message when the scrap list is empty.",
+ "date": "2026-12-10"
+}
